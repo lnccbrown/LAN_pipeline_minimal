@@ -14,9 +14,11 @@ TEST_DIR="local_test_data"
 CONFIG_GEN="configs/quick_test/data_generation.yaml"
 CONFIG_TRAIN="configs/quick_test/network_training.yaml"
 
-# MLflow configuration (uses SQLite by default)
-export MLFLOW_TRACKING_URI="sqlite:///mlflow.db"
-export MLFLOW_ARTIFACT_LOCATION="./mlflow_artifacts"
+# MLflow configuration (uses SQLite by default). The store lives inside
+# $TEST_DIR so the cleanup below resets it with the data: the generation
+# experiment's file inventory must match the data the training step checks.
+export MLFLOW_TRACKING_URI="sqlite:///$TEST_DIR/mlflow.db"
+export MLFLOW_ARTIFACT_LOCATION="./$TEST_DIR/mlflow_artifacts"
 
 echo "=== Starting Local MLflow Integration Test ==="
 echo "MLflow Tracking URI: $MLFLOW_TRACKING_URI"
@@ -27,6 +29,8 @@ if [ -d "$TEST_DIR" ]; then
     echo "Removing previous test data..."
     rm -rf "$TEST_DIR"
 fi
+# SQLite does not create the database's parent directory.
+mkdir -p "$TEST_DIR"
 
 # 1. Data Generation Phase
 echo ""
