@@ -47,22 +47,23 @@ bash local_test_run.sh
 
     The script removes and recreates `local_test_data/` in the current working
     directory. Run it from the repository root and do not place your own files
-    in that directory. It also creates `mlflow.db` and `mlflow_artifacts/`.
+    in that directory. The MLflow store (`mlflow.db` and `mlflow_artifacts/`)
+    lives inside it too, so each run starts from an empty store.
 
 A successful run ends with `=== Test Complete ===`. Inspect these outputs:
 
 | Output | What it demonstrates |
 | --- | --- |
 | `local_test_data/` | Generated training data and the trained network artifacts |
-| `mlflow.db` | Generation and training metadata share one tracking store |
-| `mlflow_artifacts/` | Run artifacts are separate from tracking metadata |
+| `local_test_data/mlflow.db` | Generation and training metadata share one tracking store |
+| `local_test_data/mlflow_artifacts/` | Run artifacts are separate from tracking metadata |
 
 ## Inspect the lineage in MLflow
 
 Start the UI against the same tracking database:
 
 ```bash
-uv run mlflow ui --backend-store-uri sqlite:///mlflow.db
+uv run mlflow ui --backend-store-uri sqlite:///local_test_data/mlflow.db
 ```
 
 Open the MLflow UI at localhost port 5000. Find the
