@@ -1310,14 +1310,15 @@ validate = [
 
 [[package]]
 name = "lanfactory"
-version = "0.8.0"
-source = { git = "https://github.com/lnccbrown/lanfactory?branch=main#94e5a60644a6a468f155d3b9f6740eb8a593482f" }
+version = "0.12.0"
+source = { git = "https://github.com/lnccbrown/lanfactory?branch=main#a1669bdfff11668bf630bddf30e1b224fb14c5ed" }
 dependencies = [
     { name = "flax" },
     { name = "frozendict" },
     { name = "jax2onnx" },
     { name = "matplotlib" },
     { name = "onnx" },
+    { name = "onnxruntime" },
     { name = "pandas" },
     { name = "plotly" },
     { name = "scipy" },
@@ -2917,11 +2918,12 @@ wheels = [
 
 [[package]]
 name = "ssm-simulators"
-version = "0.16.0"
-source = { git = "https://github.com/lnccbrown/ssm-simulators?branch=main#6be6352a8308e479f62e547e1ed587ec5a515a30" }
+version = "0.17.1"
+source = { git = "https://github.com/lnccbrown/ssm-simulators?branch=main#20f0f4dc0dbea5a425b2371b63e4666127b0dc10" }
 dependencies = [
     { name = "cloudpickle" },
     { name = "matplotlib" },
+    { name = "multiprocess" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "pathos" },
